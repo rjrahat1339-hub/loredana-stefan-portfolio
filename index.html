@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loredana Stefan — Employability Skills Portfolio | Business Management, Ravensbourne</title>
+<style>
+  :root{
+    --bg:#0e1014;
+    --panel:#171a21;
+    --panel-2:#1d212a;
+    --line:#2b313d;
+    --line-soft:#222732;
+    --ink:#eef1f6;
+    --ink-dim:#aab2c0;
+    --ink-faint:#7d8694;
+    --amber:#f5b942;
+    --amber-deep:#e0a233;
+    --teal:#54c6c0;
+    --teal-deep:#3aa39d;
+    --mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SFMono-Regular", "Liberation Mono", Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
+    --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.65;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  a{color:var(--teal);text-underline-offset:3px}
+  a:focus-visible, .navpill:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+
+  /* ---- top board / personal branding ---- */
+  .board{
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(1100px 380px at 12% -10%, rgba(245,185,66,0.10), transparent 60%),
+      radial-gradient(900px 360px at 92% 0%, rgba(84,198,192,0.08), transparent 60%),
+      var(--bg);
+  }
+  .board-inner{padding:46px 0 30px}
+  .slate{
+    display:inline-flex;flex-wrap:wrap;gap:10px 16px;align-items:center;
+    font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-faint);margin-bottom:22px;
+  }
+  .slate b{color:var(--amber);font-weight:600}
+  .slate .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block}
+  h1{
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:clamp(2.1rem,6vw,3.5rem);
+    line-height:1.05;
+    letter-spacing:-.5px;
+    margin:.1em 0 .12em;
+    color:var(--ink);
+  }
+  .course-line{
+    font-family:var(--sans);
+    color:var(--ink-dim);
+    font-size:1.02rem;
+    max-width:60ch;
+    margin:0 0 22px;
+  }
+  .headline{
+    font-size:clamp(1.05rem,2.4vw,1.32rem);
+    color:var(--ink);
+    max-width:62ch;
+    margin:0 0 14px;
+    border-left:3px solid var(--amber);
+    padding-left:16px;
+  }
+  .heading-where{
+    font-family:var(--mono);
+    font-size:.95rem;
+    color:var(--teal);
+    max-width:64ch;
+    margin:0;
+    padding-left:16px;
+    border-left:3px solid var(--teal-deep);
+  }
+
+  /* ---- anchor pill nav ---- */
+  nav.pills{padding:20px 0 4px}
+  .pillrow{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+  .navpill{
+    display:inline-block;
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;
+    text-decoration:none;color:var(--ink-dim);
+    border:1px solid var(--line);
+    background:var(--panel);
+    padding:8px 14px;border-radius:999px;
+    transition:border-color .15s, color .15s, background .15s;
+  }
+  .navpill:hover{color:var(--ink);border-color:var(--amber);background:var(--panel-2)}
+  .navpill .idx{color:var(--amber);margin-right:7px}
+
+  /* ---- section scaffolding ---- */
+  main{padding:14px 0 30px}
+  section{padding:40px 0 8px;scroll-margin-top:14px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 22px}
+  .sec-tag{
+    font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--amber);
+  }
+  h2{
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:clamp(1.4rem,3.4vw,2rem);
+    letter-spacing:-.3px;
+    margin:0;color:var(--ink);
+  }
+  .sec-rule{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:0 0 26px}
+  h3{font-family:var(--mono);font-weight:600;font-size:1.12rem;letter-spacing:-.2px;margin:0 0 8px;color:var(--ink)}
+  p{margin:0 0 14px}
+  .lead{font-size:1.06rem;color:var(--ink-dim);max-width:72ch}
+
+  /* ---- card grid (dashboard) ---- */
+  .grid{display:grid;gap:18px}
+  .grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 22px 20px;
+    position:relative;
+    display:flex;flex-direction:column;
+  }
+  .card.span-2{grid-column:span 2}
+  @media(max-width:760px){.card.span-2{grid-column:auto}}
+
+  .card .meta{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-faint);margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  }
+  .chip{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink-dim);
+  }
+  .chip.lead{border-color:var(--amber-deep);color:var(--amber);background:rgba(245,185,66,0.07)}
+  .chip.elec{border-color:var(--teal-deep);color:var(--teal);background:rgba(84,198,192,0.07)}
+  .card p{color:var(--ink-dim);font-size:.99rem}
+  .card p:last-of-type{margin-bottom:0}
+
+  /* lead-skill cards get an amber top edge */
+  .card.lead-card{border-top:3px solid var(--amber)}
+  .card.elec-card{border-top:3px solid var(--teal-deep)}
+
+  /* evidence sub-panel */
+  .evidence{
+    margin-top:14px;
+    background:var(--panel-2);
+    border:1px solid var(--line-soft);
+    border-left:3px solid var(--teal-deep);
+    border-radius:8px;
+    padding:11px 14px;
+    font-size:.92rem;
+    color:var(--ink-dim);
+  }
+  .evidence b{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--teal);display:block;margin-bottom:3px;font-weight:600;
+  }
+
+  /* ---- about: two-column on wide ---- */
+  .about-grid{display:grid;gap:22px;grid-template-columns:1.6fr 1fr}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+  .about-aside{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;align-self:start;
+  }
+  .about-aside h3{margin-bottom:14px}
+  .focuslist{list-style:none;margin:0;padding:0}
+  .focuslist li{
+    font-family:var(--mono);font-size:.86rem;color:var(--ink-dim);
+    padding:9px 0;border-bottom:1px solid var(--line-soft);display:flex;gap:10px;align-items:flex-start;
+  }
+  .focuslist li:last-child{border-bottom:0;padding-bottom:0}
+  .focuslist li::before{content:"›";color:var(--amber);font-weight:700}
+
+  /* ---- artefact gallery: call-sheet rows ---- */
+  .gallery{display:grid;gap:14px}
+  .artefact{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;display:grid;grid-template-columns:74px 1fr;gap:18px;align-items:start;
+  }
+  @media(max-width:560px){.artefact{grid-template-columns:1fr;gap:8px}}
+  .artefact .slot{
+    font-family:var(--mono);font-weight:600;font-size:1.5rem;color:var(--bg);
+    background:var(--amber);border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    min-height:54px;letter-spacing:-1px;
+  }
+  .artefact:nth-child(even) .slot{background:var(--teal)}
+  .artefact h3{margin-bottom:6px}
+  .artefact p{color:var(--ink-dim);font-size:.97rem;margin:0}
+
+  /* ---- reflection panel ---- */
+  .reflect-wrap{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 26px 22px;
+    border-top:3px solid var(--amber);
+  }
+  .reflect-wrap .model-tag{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--teal);margin:0 0 14px;
+  }
+  .reflect-body{font-size:1.07rem;color:var(--ink);max-width:74ch}
+  .next-intro{color:var(--ink-dim);margin:24px 0 12px}
+  .nextlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .nextlist li{
+    background:var(--panel-2);border:1px solid var(--line-soft);border-radius:8px;
+    padding:12px 16px 12px 42px;position:relative;color:var(--ink-dim);font-size:.99rem;
+  }
+  .nextlist li::before{
+    content:"▸";position:absolute;left:16px;top:12px;color:var(--amber);font-size:1rem;
+  }
+
+  /* ---- footer ---- */
+  footer{
+    border-top:1px solid var(--line);
+    background:var(--panel);
+    margin-top:40px;padding:34px 0 44px;
+  }
+  .ai-note{
+    background:var(--panel-2);border:1px solid var(--line-soft);border-left:3px solid var(--amber);
+    border-radius:8px;padding:16px 18px;color:var(--ink-dim);font-size:.97rem;max-width:80ch;margin:0 0 22px;
+  }
+  .ai-note b{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--amber);display:block;margin-bottom:5px;font-weight:600;
+  }
+  .ref{
+    font-size:.86rem;color:var(--ink-faint);max-width:80ch;line-height:1.6;
+  }
+  .ref b{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink-dim);display:block;margin-bottom:5px;font-weight:600;
+  }
+  .ref cite{font-style:italic;color:var(--ink-dim)}
+  .colophon{
+    font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-faint);
+    margin-top:26px;padding-top:18px;border-top:1px solid var(--line-soft);
+  }
+  .colophon b{color:var(--ink-dim)}
+</style>
+</head>
+<body>
+
+<!-- ===================== TOP BOARD / PERSONAL BRANDING ===================== -->
+<header class="board">
+  <div class="wrap board-inner">
+    <div class="slate">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Employability Skills Portfolio</span>
+      <span>&middot;</span>
+      <span>Production &amp; Reflection</span>
+      <span>&middot;</span>
+      <span><b>BSM24002</b></span>
+    </div>
+    <h1>Loredana Stefan</h1>
+    <p class="course-line">BSc (Hons) Business Management (Level 3) — Academic and Professional Writing and Communication, Ravensbourne University London</p>
+    <p class="headline">Business Management student aiming at the production side of film and TV. I turn a creative brief into organised, evidenced, audience-ready work.</p>
+    <p class="heading-where">Where I'm heading: the business of screen production. Production coordination, scheduling and budgeting, and studio and production-company operations.</p>
+  </div>
+</header>
+
+<!-- ===================== ANCHOR PILL NAV ===================== -->
+<nav class="pills" aria-label="Section navigation">
+  <div class="wrap">
+    <ul class="pillrow">
+      <li><a class="navpill" href="#about"><span class="idx">01</span>About me</a></li>
+      <li><a class="navpill" href="#mandatory"><span class="idx">02</span>Mandatory skills</a></li>
+      <li><a class="navpill" href="#elective"><span class="idx">03</span>Elective skills</a></li>
+      <li><a class="navpill" href="#gallery"><span class="idx">04</span>Work &amp; artefacts</a></li>
+      <li><a class="navpill" href="#reflection"><span class="idx">05</span>Reflection &amp; what's next</a></li>
+      <li><a class="navpill" href="#log"><span class="idx">06</span>BSM24003 skills log</a></li>
+      <li><a class="navpill" href="#log24001"><span class="idx">07</span>BSM24001 skills log</a></li>
+      <li><a class="navpill" href="#declaration"><span class="idx">08</span>On AI &amp; reference</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about" aria-labelledby="about-h">
+    <div class="sec-head">
+      <span class="sec-tag">01 — Profile</span>
+      <h2 id="about-h">A bit about me</h2>
+    </div>
+    <div class="sec-rule"></div>
+    <div class="about-grid">
+      <div>
+        <p class="lead">I'm working through Level 3 of the Business Management degree, but the corner of business that keeps pulling me in is the screen industries. Specifically the production-management and operations side of them, not the film-making craft. The people I want to be are the ones who coordinate a shoot, keep a schedule on track, watch the budget and keep a production office running. What matters to me professionally is being organised, making decisions I can back with evidence, getting a message to actually land for the people watching, and being straight about how I work. This page pulls together the work I did on this module and the skill sitting behind each piece.</p>
+      </div>
+      <aside class="about-aside" aria-label="Professional focus">
+        <h3>In focus</h3>
+        <ul class="focuslist">
+          <li>Production coordination</li>
+          <li>Scheduling &amp; budgeting</li>
+          <li>Studio &amp; production-company operations</li>
+          <li>Evidence-led decisions</li>
+          <li>Audience-ready communication</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===================== MANDATORY SKILLS ===================== -->
+  <section id="mandatory" aria-labelledby="mand-h">
+    <div class="sec-head">
+      <span class="sec-tag">02 — Core skills</span>
+      <h2 id="mand-h">Mandatory skills, with the evidence</h2>
+    </div>
+    <div class="sec-rule"></div>
+    <div class="grid cols-2">
+
+      <article class="card lead-card">
+        <p class="meta"><span class="chip lead">Lead skill</span></p>
+        <h3>Working independently</h3>
+        <p>For the A1 Cadbury "Gorilla" analysis I picked the campaign, did the research, built the deck and presented it. All on my own, no group to lean on. A production coordinator has that same self-direction once a job lands on their desk and nobody is going to do it for them.</p>
+        <div class="evidence"><b>Evidence</b>the A1 deck and my research notes.</div>
+      </article>
+
+      <article class="card lead-card">
+        <p class="meta"><span class="chip lead">Lead skill</span></p>
+        <h3>Willingness to learn</h3>
+        <p>I went and learned the communication theory I needed instead of guessing. The emotional, brand-led model of advertising against the rational, USP-led one, plus some semiotics. I also worked out the right register for a blog when I wrote A2, and got into the habit of declaring AI use the way the brief requires.</p>
+        <div class="evidence"><b>Evidence</b>the A1 theory slide and my A2 draft next to the final.</div>
+      </article>
+
+      <article class="card">
+        <p class="meta"><span class="chip">Core</span></p>
+        <h3>Time-management and prioritisation</h3>
+        <p>The module bunched up. A1 went in on 3 July, then A2 and A3 both landed on 31 July. I spotted that clash early and gave the bigger build its own run-up instead of fighting both at the last minute, the way you'd map a shoot timeline before anyone turns up on set.</p>
+        <div class="evidence"><b>Evidence</b>my planner / timeline screenshot.</div>
+      </article>
+
+      <article class="card">
+        <p class="meta"><span class="chip">Core</span></p>
+        <h3>Persistence, following instructions and trustworthiness</h3>
+        <p>I stuck to the set 10-section structure for A1 and the Harvard rules to the letter, kept redrafting A2 until it hit the word count and tone, and signed the declaration that the work is my own.</p>
+        <div class="evidence"><b>Evidence</b>brief compliance and my reference list.</div>
+      </article>
+
+      <article class="card span-2">
+        <p class="meta"><span class="chip">Core</span></p>
+        <h3>Meeting commitments and deadlines</h3>
+        <p>Every component went in on time through FSB Connect, including the two that shared the 31 July deadline.</p>
+        <div class="evidence"><b>Evidence</b>my submission confirmations and a personal checklist.</div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== ELECTIVE SKILLS ===================== -->
+  <section id="elective" aria-labelledby="elec-h">
+    <div class="sec-head">
+      <span class="sec-tag">03 — Elective skills</span>
+      <h2 id="elec-h">Elective skills, with the evidence</h2>
+    </div>
+    <div class="sec-rule"></div>
+    <div class="grid cols-3">
+
+      <article class="card elec-card">
+        <p class="meta"><span class="chip elec">Proudest</span></p>
+        <h3>Organising / planning and meeting deadlines</h3>
+        <p>This is the one I'm proudest of. I broke the A1 analysis down and ran it like a production schedule. Research first, then analysis, then build, then a rehearsal, then deliver it to the 3 July slot. I mapped the A2-and-A3 same-day deadline the same way, as its own little production plan. Sequencing work to a deadline like that is basically what production coordination is, and it's where I want to be.</p>
+        <div class="evidence"><b>Evidence</b>my staged plan and the A1 deck.</div>
+      </article>
+
+      <article class="card elec-card">
+        <p class="meta"><span class="chip elec">Elective</span></p>
+        <h3>Working with others / communication</h3>
+        <p>Getting a message to land for a live audience took real thought. With A1 I had to judge what would genuinely move a room against what would tip over into manipulating it, which is the honest version of the HFSS-product question (sold on feeling, with no real information). For A2 I wrote for students and early-career readers rather than for the marker. A production office runs on that kind of clear, audience-ready communication every day.</p>
+        <div class="evidence"><b>Evidence</b>the A1 audience slide and the A2 blog.</div>
+      </article>
+
+      <article class="card elec-card">
+        <p class="meta"><span class="chip elec">Extra</span></p>
+        <h3>Self-management / composure</h3>
+        <p>I kept steady across the double deadline and the live presentation instead of letting nerves take over the day.</p>
+        <div class="evidence"><b>Evidence</b>my staged plan and the submission dates.</div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== WORK / ARTEFACT GALLERY ===================== -->
+  <section id="gallery" aria-labelledby="gal-h">
+    <div class="sec-head">
+      <span class="sec-tag">04 — Call sheet</span>
+      <h2 id="gal-h">My work / artefact gallery</h2>
+    </div>
+    <div class="sec-rule"></div>
+    <div class="gallery">
+
+      <article class="artefact">
+        <div class="slot" aria-hidden="true">A1</div>
+        <div>
+          <h3>Cadbury "Gorilla" visual-communication deck</h3>
+          <p>The piece I researched and presented solo, so it sits behind working independently and willingness to learn.</p>
+        </div>
+      </article>
+
+      <article class="artefact">
+        <div class="slot" aria-hidden="true">A2</div>
+        <div>
+          <h3>Academic-assessments blog post</h3>
+          <p>Written for a peer reader and redrafted to brief, so it backs persistence and the audience-communication skill.</p>
+        </div>
+      </article>
+
+      <article class="artefact">
+        <div class="slot" aria-hidden="true">F</div>
+        <div>
+          <h3>Individual infographic poster (formative)</h3>
+          <p>My own research and design, behind working independently and organising/planning.</p>
+        </div>
+      </article>
+
+      <article class="artefact">
+        <div class="slot" aria-hidden="true">PL</div>
+        <div>
+          <h3>Planner / timeline</h3>
+          <p>How I mapped the 31 July clash, evidencing time-management and meeting deadlines.</p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== REFLECTION + WHAT'S NEXT ===================== -->
+  <section id="reflection" aria-labelledby="ref-h">
+    <div class="sec-head">
+      <span class="sec-tag">05 — Reflection</span>
+      <h2 id="ref-h">Reflection on the page, and what's next</h2>
+    </div>
+    <div class="sec-rule"></div>
+    <div class="reflect-wrap">
+      <p class="model-tag">Reflection (150 words — Jay and Johnson's three-stage reflective typology, 2002)</p>
+      <p class="reflect-body">Standing up for Assignment 1, I presented my own analysis of the Cadbury "Gorilla" advert. Loredana on her own at the front, which felt like a lot at the time. Before I started, all I really had was a feeling that the ad was joyful, and getting from that gut reaction to something I could actually defend was the whole job. When I looked at it again from other angles, it was obvious my opinion wasn't evidence. So I had to learn properly: the difference between emotional brand advertising and the rational, USP-led kind, a bit of semiotics, and backing every claim with Harvard sources, while also weighing up whether selling a sugary product purely on emotion was fair on the viewer. The hard part was organising it like a production schedule across the A2 and A3 clash on 31 July. From here I want to keep evidencing claims and run work to a plan the way a production coordinator has to (Jay and Johnson, 2002).</p>
+
+      <p class="next-intro">I've put the 150-word reflection on here too, so the portfolio and the reflection say the same thing. From here I want to:</p>
+      <ul class="nextlist">
+        <li>Keep backing every claim with evidence and keep reading the audience, whatever I'm communicating for a production.</li>
+        <li>Keep running work to a schedule the way a production coordinator has to.</li>
+        <li>Find a placement or some volunteering in a film or TV production office to test all of this for real.</li>
+        <li>Plan earlier so two deadlines never land on top of each other again, and keep this page up to date as new work comes through.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== BSM24003 EMPLOYABILITY SKILLS LOG ===================== -->
+  <section id="log" aria-labelledby="log-h">
+    <div class="sec-head">
+      <span class="sec-tag">06 — BSM24003 · Contexts of the Creative Industries</span>
+      <h2 id="log-h">BSM24003 — Employability Skills Log</h2>
+    </div>
+    <div class="sec-rule"></div>
+
+    <div class="about-grid">
+      <div>
+        <p class="lead">This log gathers the employability skills the module asked us to work on, tied to something I actually did. Most draws on two pieces: the Task 1 recorded account on the television and broadcasting industry, and the Task 2 show and tell about my grandparents' vintage television set, a 1960s–70s valve set that's been in the family in Romania for years. My aim is to work on the business and production-management side of film and television, so under each skill I've said how it would carry over into running a production office or keeping a shoot on track.</p>
+      </div>
+      <aside class="about-aside" aria-label="Module details">
+        <h3>Module</h3>
+        <ul class="focuslist">
+          <li>Loredana Stefan</li>
+          <li>BSc (Hons) Business Management, Level 3</li>
+          <li>Ravensbourne University London</li>
+          <li>BSM24003 Contexts of the Creative Industries</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="grid cols-2" style="margin-top:26px">
+
+      <article class="card lead-card">
+        <p class="meta"><span class="chip lead">Skill 1</span></p>
+        <h3>Digging into an industry and making sense of it</h3>
+        <p>Task 1 meant getting to grips with where television came from: early radio and the founding of the BBC, the post-war boom, ITV and the split between the licence fee and advertising, cable and satellite, the digital switchover, and now streaming. All onto a dated timeline with a note of where each fact came from.</p>
+        <div class="evidence"><b>Evidence in the log</b>my research notes, the source list I built, and a screenshot of the broadcasting timeline I made for the slides.</div>
+      </article>
+
+      <article class="card elec-card">
+        <p class="meta"><span class="chip elec">Skill 2</span></p>
+        <h3>Talking it through and presenting</h3>
+        <p>Two spoken pieces against the clock: the broadcasting account in ~10 minutes to camera, the television-set talk in ~5 in the room. For each I wrote a running order, rehearsed until the timing fit, and worked off slides and the photo of the set rather than reading word for word.</p>
+        <div class="evidence"><b>Evidence in the log</b>a still from the recorded video, one slide from the broadcasting deck, the photo of the vintage television set, and the upload link.</div>
+      </article>
+
+      <article class="card lead-card">
+        <p class="meta"><span class="chip lead">Skill 3</span></p>
+        <h3>Working the digital and production-admin side</h3>
+        <p>I recorded and exported the Task 1 video myself, built the slide deck, and built this log in the browser. I also looked at the scheduling and production-admin tools a production office leans on — call sheets and shoot schedules — because that's the work I'm aiming for.</p>
+        <div class="evidence"><b>Evidence in the log</b>a grab of the recording and editing tool, a screenshot of the Padlet build view, and a simple schedule I drew up.</div>
+      </article>
+
+      <article class="card elec-card">
+        <p class="meta"><span class="chip elec">Skill 4</span></p>
+        <h3>Keeping myself on track to the deadlines</h3>
+        <p>A fair bit running at once. I got the Task 2 write-up onto Connect the day before the talk, then kept Task 1 and this log moving towards the Week 12 hand-in. What stopped it slipping was breaking the work into smaller jobs and treating rehearsal slots as fixed appointments.</p>
+        <div class="evidence"><b>Evidence in the log</b>a screenshot of my planner and the Connect submission confirmation.</div>
+      </article>
+
+      <article class="card lead-card span-2">
+        <p class="meta"><span class="chip lead">Skill 5</span></p>
+        <h3>Reflecting, and thinking about the ethics and the money</h3>
+        <p>The show and tell got me thinking about what an old family object holds onto, and how that set made me curious about how programmes get made and reach people. The Task 1 research pushed me into television's harder questions: whether the licence fee survives and how public-service broadcasting gets funded, what streaming is doing to audiences and to the money, who gets represented on screen, fair pay and how shaky the work can be, and the energy cost of production and streaming.</p>
+        <div class="evidence"><b>Evidence in the log</b>the photo of the vintage television set with a short caption, and a screenshot of my Task 1 "current challenges" slide.</div>
+      </article>
+
+    </div>
+
+    <div class="reflect-wrap" style="margin-top:26px">
+      <p class="model-tag">Reflection — Greenaway's Do–Review–Plan–Apply cycle</p>
+      <p class="reflect-body"><strong>Do</strong> — my two main pieces were the recorded account on the television and broadcasting industry and the show and tell on my grandparents' vintage television set. <strong>Review</strong> — I researched broadcasting and built a cited timeline, planned and recorded the ten-minute account, then prepared and gave the five-minute talk, building the slides and log digitally and keeping the staged deadlines in hand; the harder bits were pacing to time and steadying my nerves on camera. <strong>Plan</strong> — I can now evidence five things: research and contextual analysis; spoken and visual communication; digital and production competence; self-management; and reflective, ethical and commercial awareness; presenting is the one I most want to strengthen. <strong>Apply</strong> — these feed into my goal of a production-coordinator role, where you research, communicate, run schedules and admin, hit deadlines, and produce responsibly.</p>
+      <p class="ref" style="margin-top:18px">
+        <b>Reference</b>
+        Greenaway, R. (1995) <cite>Powerful Learning Experiences in Management Learning and Development</cite> (the "Do, Review, Plan, Apply" active-reviewing cycle).
+      </p>
+    </div>
+  </section>
+  <!-- ===================== BSM24001 EMPLOYABILITY SKILLS LOG ===================== -->
+  <section id="log24001" aria-labelledby="log24001-h">
+    <div class="sec-head">
+      <span class="sec-tag">07 &mdash; BSM24001 &middot; Critical and Creative Thinking</span>
+      <h2 id="log24001-h">BSM24001 &mdash; Employability Skills Log</h2>
+    </div>
+    <div class="sec-rule"></div>
+
+    <div class="about-grid">
+      <div>
+        <p class="lead">I'm Loredana Stefan, a Business Management student aiming at the production-management side of film and TV. The five skills below come out of this module's MCQ quiz (Task 1) and our loot-box debate (Task 2).</p>
+      </div>
+      <aside class="about-aside" aria-label="Module details">
+        <h3>Module</h3>
+        <ul class="focuslist">
+          <li>Loredana Stefan</li>
+          <li>BSc (Hons) Business Management, Level 3</li>
+          <li>Ravensbourne University London</li>
+          <li>BSM24001 Critical and Creative Thinking, Task 3</li>
+        </ul>
+      </aside>
+    </div>
+
+    <p class="lead" style="margin-top:26px;color:var(--ink)"><span class="sec-tag" style="display:block;margin-bottom:6px">Part A &mdash; five skills</span></p>
+
+    <div class="grid cols-2" style="margin-top:18px">
+
+      <article class="card lead-card">
+        <p class="meta"><span class="chip lead">Skill 1</span></p>
+        <h3>Working independently and self-direction</h3>
+        <p>No tutor set my revision timetable for the in-class quiz. Early in the module I carved the five concept areas into my own list &mdash; creative process and divergent thinking, cognitive biases, the business decision tools, logical reasoning and perspective-taking &mdash; and worked through them at my own pace. By the 45-minute paper I sat down knowing I'd put the work in. That self-starting is what a production coordinator needs when no one is chasing the schedule.</p>
+      </article>
+
+      <article class="card elec-card">
+        <p class="meta"><span class="chip elec">Skill 2</span></p>
+        <h3>Organising and prioritising under deadline</h3>
+        <p>The quiz revision and the debate prep both fell due inside the same module window. I mapped them out like a shoot schedule and worked out the order. Nothing got shoved to the last night. It's the same juggling I do drawing up a call sheet for a student film.</p>
+      </article>
+
+      <article class="card lead-card">
+        <p class="meta"><span class="chip lead">Skill 3</span></p>
+        <h3>Persistence and following instructions</h3>
+        <p>The free-to-play funding argument was my case against the motion, and my first draft of it didn't survive once I held it up to the evidence. So I reworked the argument cards, forcing each one into the brief's claim, evidence and reasoning shape until they stood up, then delivered the exact section my group had assigned me. They got something they could count on.</p>
+      </article>
+
+      <article class="card elec-card">
+        <p class="meta"><span class="chip elec">Skill 4</span></p>
+        <h3>Willingness to learn new tools and methods</h3>
+        <p>The debate pushed me into Harvard referencing and proper source-checking. I had to sort peer-reviewed loot-box studies and regulator documents from opinion pieces, the same checking I do verifying details on a shoot. By the end I could cite credible academic and industry sources without second-guessing.</p>
+      </article>
+
+      <article class="card lead-card span-2">
+        <p class="meta"><span class="chip lead">Skill 5</span></p>
+        <h3>Managing pressure and composure</h3>
+        <p>The 20-minute debate had me nervous, and with the quiz sat right on top the week felt tight. What got me through was running my lines in short bursts and slicing the prep into bits small enough that it never built into a wall. On the day I delivered my half of the loot-box motion cleanly and inside the time.</p>
+      </article>
+
+    </div>
+
+    <div class="reflect-wrap" style="margin-top:26px">
+      <p class="model-tag">Part B &mdash; Reflective Summary (Bassot's Integrated Reflective Cycle, 2013)</p>
+      <p class="reflect-body">Running this through Bassot's Integrated Reflective Cycle (2013) helped me see how these skills grew. The experience was sitting the MCQ quiz, then preparing and delivering my side of the loot-box monetisation debate under time pressure, all while keeping a student-film shoot schedule ticking over. Thinking back to the moment itself, when an opposing speaker hit my free-to-play funding card mid-debate, I reordered my points live to keep the argument hanging together &mdash; the same on-your-feet thinking a shoot day needs when plans change. Looking back afterwards, with the pressure off, I could admit the against arguments were my weak spot and that nerves nearly wrecked the prep. Pulling in the module's tools &mdash; the structured claim-evidence-reasoning approach and proper source-checking &mdash; is what makes the things I say in a group hold up, which is what production-business work needs. Next time I'll carry the schedule planning and structured-argument habit into the new module and my own production work, and keep building composure under pressure.</p>
+      <p class="ref" style="margin-top:18px">
+        <b>Reference</b>
+        Bassot, B. (2013) <cite>The Reflective Journal</cite>. Basingstoke: Palgrave Macmillan.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER: ON AI + REFERENCE ===================== -->
+<footer id="declaration" aria-labelledby="foot-h">
+  <div class="wrap">
+    <h2 id="foot-h" style="font-family:var(--mono);font-size:1.2rem;margin:0 0 18px;color:var(--ink)">On AI &amp; reference</h2>
+    <div class="ai-note">
+      <b>On AI</b>
+      Wherever I used AI tools this module I flagged it at submission, as the guidance asks. Everything on this page is my own work.
+    </div>
+    <p class="ref">
+      <b>Reference</b>
+      Jay, J.K. and Johnson, K.L. (2002) 'Capturing complexity: a typology of reflective practice for teacher education', <cite>Teaching and Teacher Education</cite>, 18(1), pp. 73–85.
+    </p>
+    <p class="colophon"><b>Loredana Stefan</b> — Employability Skills Portfolio &amp; Reflection &middot; BSM24002 Academic and Professional Writing and Communication &middot; Ravensbourne University London</p>
+  </div>
+</footer>
+
+</body>
+</html>
